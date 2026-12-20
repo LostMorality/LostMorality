@@ -4,7 +4,9 @@ page = [
   "label-main",
   "cordmuffin",
   "cindercord",
+  "spicetify",
   "rscripts",
+  "housecalls",
   "about",
   "rules",
   "stock",
@@ -25,6 +27,7 @@ skip_in_stats = ["LostMorality", "Texmancer"]
 bio = "Goes by {owner}. Mostly Roblox and Discord, plus random projects, built with a lot of AI. Put it back where you found it. (discord: {discord})"
 
 [github.descriptions]
+Cindercord = "Equicord plugins and themes for Discord Phoenix, Discord's new native desktop app. Windows installer, updates itself. Built on Sunbird (aka phoenix-unlocker) and Equicord. Client mods break Discord's terms."
 cordmuffin = "Custom Equicord userplugins, plus Muffinshelf, a store for plugins Equicord doesn't ship. There's a side installer if you want custom patching: it builds Equicord with whatever you drop in. No admin, and removing it puts Discord back to normal. Client mods break Discord's terms, and the README says so."
 vortex-free-collections = "Unofficial, reversible patch for Vortex 2.9.1. Hands-off collection downloads, Update All and parallel downloads for free Nexus accounts. Uninstall restores the originals. May be against Nexus Mods' terms, and the README says so."
 
@@ -104,6 +107,8 @@ blade_edge = "#6F7385"
 pin = "#7E8296"
 cabinet = "#3A3C48"
 cabinet_edge = "#5A5E70"
+clipboard = "#4A4266"
+masking = "#C9BFE6"
 handle_dark = "#2A2C37"
 handle_ridge = "#0A4F88"
 roller = "#D9D3EE"
@@ -147,7 +152,7 @@ scrawl = "Take what you need."
 
 [cards.label-main]
 style = "shelf_label"
-words = "Main bench: Roblox and Discord"
+words = "On the bench"
 
 [cards.label-rest]
 style = "shelf_label"
@@ -156,20 +161,18 @@ words = "Everything else: random projects"
 [cards.cordmuffin]
 style = "work_order"
 repo = "cordmuffin"
-name_size = 60
-note = "Yes, that's the name."
+name_size = 56
+note = "Yes, really."
 smudge = true
-fits = ["Fits: Discord", "Made of: TypeScript"]
+sketch = "muffin"
+sketch_note = "Muffin, corded."
+fits = ["Fits Discord", "TypeScript", "{release_cordmuffin}"]
+under_fits = "{plugins_cordmuffin} plugins in the box so far."
 rows = [
   ["Came in with", "Wants plugins Equicord doesn't ship. Nobody's making them."],
-  ["What I did", "Mostly custom userplugins, plus Muffinshelf, a store for the ones Equicord doesn't ship. On the side, an optional installer builds Equicord with whichever ones you drop in its folder."],
+  ["What I did", "Made them. Autocorrect, dictation, HDR stream fixes and more, plus Muffinshelf, a plugin store inside Discord. Optional installer included."],
 ]
-back = "Yes."
-back_rows = [
-  ["Install fails", "Discord is left as it was."],
-  ["You want it gone", "Remove it. Discord goes back to normal."],
-  ["It asks for admin", "It doesn't."],
-]
+back = "Yes. Remove it and Discord goes back to normal."
 warning = "Client mods like Equicord break Discord's terms. Some plugins carry their own warning. The README says so."
 sticker_width = 730
 sticker_tilt = 0.8
@@ -177,28 +180,48 @@ sticker_tilt = 0.8
 [cards.cindercord]
 style = "work_order"
 repo = "Cindercord"
-name_size = 60
-stamp = "Not done"
-fits = ["Fits: Discord Phoenix", "Made of: TypeScript"]
-under_fits = "Android only. Nothing to install yet."
+name_size = 56
+sketch = "ember"
+sketch_note = "Still warm."
+sketch_tilt = -2.5
+fits = ["Fits Windows", "{release_Cindercord}"]
+under_fits = "Got an installer now. Told you."
 rows = [
-  ["Came in with", "Discord is rebuilding its app in Rust. Equicord, Vencord and every theme can't touch it."],
-  ["What I did", "Building the bridge, on top of Sunbird, aka phoenix-unlocker. Equicord plugins run with little or no change. ClearURLs already runs on a real phone. A plugin drawer and a theme converter come next."],
+  ["Came in with", "Discord built a new native app, Phoenix. Equicord's plugins and themes don't run in it."],
+  ["What I did", "Built the bridge, on top of Sunbird, aka phoenix-unlocker. It brings your Equicord themes over and builds Equicord's plugins on your PC. Each plugin says how well it works before you install it."],
 ]
-back = "Nothing to install yet. Hit Watch and you'll know when there is."
-warning = "Client mods break Discord's terms, and Phoenix is an unreleased alpha. Use an alt account. The README says so."
+back = "Yes. One command removes it. Discord itself isn't changed."
+warning = "Client mods break Discord's terms, and Phoenix is new, so expect rough edges. Use an alt account."
 sticker_width = 590
 sticker_tilt = -0.7
-side_note = ["Done when", "it's done.", "Don't ask."]
+side_note = ["Updates", "itself. So", "should you."]
 side_size = 31
 side_step = 29
+
+[cards.spicetify]
+style = "work_order"
+repo = "spicetify-extensions"
+name_size = 46
+sketch = "shaker"
+sketch_note = "Add to taste."
+sketch_tilt = 2
+fits = ["Fits Spotify", "JavaScript", "{release_spicetify-extensions}"]
+under_fits = "Goes to 200%. Mind your ears."
+rows = [
+  ["Came in with", "Spotify on the computer is missing things the phone has. And it's too quiet."],
+  ["What I did", "Swipe Feed finds you new music in short previews. Volume Boost goes past 100% without crackling. Discord Status shows your song."],
+]
+back = "Yes. Remove it in the Marketplace. Helpers uninstall like any app."
+warning = "Needs Spicetify. Volume Boost and Discord Status are Windows only, and each needs a small helper program."
+sticker_width = 730
+sticker_tilt = 0.6
 
 [cards.vortex]
 style = "work_order"
 repo = "vortex-free-collections"
 name_size = 50
 stamp = "Unofficial"
-fits = ["Fits: Vortex 2.9.1", "Made of: TypeScript"]
+fits = ["Fits Vortex 2.9.1", "Made of: TypeScript"]
 under_fits = "Read the number before you ask."
 rows = [
   ["Came in with", "Free Nexus account. Click, wait, click, wait. I can't watch that."],
@@ -217,13 +240,27 @@ style = "drawer"
 repo = "RScripts"
 sub = "Junk drawer"
 lines = [
-  ["Label says \"random roblox", "plain"],
-  ["script projects\".", "plain"],
-  ["Contents: Roblox scripts.", "bold"],
-  ["{lua_RScripts} of Lua.", "plain"],
-  ["Goes back? Nothing to install.", "bold"],
+  ["One script per game. Inside:", "bold"],
+  ["Ball VS Ball, Flashpoint,", "plain"],
+  ["SMASH Assist and Hunt.", "plain"],
+  ["Breaks Roblox's rules.", "bold"],
+  ["Your account, your risk.", "plain"],
 ]
-scrawl = ["It says random", "on the box."]
+scrawl = ["Don't ask what", "else is in here."]
+
+[cards.housecalls]
+style = "house_calls"
+link = "https://github.com/search?q=is%3Apr+is%3Amerged+author%3A{login}+-user%3A{login}&type=pullrequests"
+title = "House calls"
+sub = "Fixes in other people's projects."
+stamp = "Merged"
+scrawl = "{merged} so far. Wiped my feet every time."
+show = 4
+
+[cards.housecalls.names]
+"5rahim/seanime#964" = "Volume boost for the built-in player"
+"Seanime-contributions/Seanime-Providers#39" = "Only look characters up when you hover"
+"ForkPrince/TranslatePlus#1" = "Yandex Translate, free, no API key"
 
 [cards.seanime]
 style = "loaner"
@@ -274,10 +311,10 @@ style = "stock"
 title = "Stock on hand"
 note = "Forks not counted. Not my stock."
 bins = [
-  { name = "TypeScript", languages = ["TypeScript"], note = ["Checks your", "work."] },
+  { name = "Rust", languages = ["Rust"], note = ["Most of that", "is Sunbird's."] },
   { name = "Lua and Luau", languages = ["Lua", "Luau"], note = ["Too much time", "on Roblox."] },
-  { name = "Go", languages = ["Go"], note = ["Stays out of", "the way."] },
-  { name = "CSS", languages = ["CSS"], note = ["Makes it look", "less bad."] },
+  { name = "TypeScript", languages = ["TypeScript"], note = ["Checks your", "work."] },
+  { name = "JavaScript", languages = ["JavaScript"], note = ["Doesn't check", "anything."] },
 ]
 
 [cards.timecard]

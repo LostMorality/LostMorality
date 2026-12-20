@@ -62,7 +62,11 @@ sticker_width = 730
 sticker_tilt = 0.8
 ```
 
-Stars and the link are filled in from `repo`. Optional extras: `note`, `stamp`, `smudge = true`, `under_fits`, `back_rows`, `side_note`, `side_size`, `side_step`. If the name is too long, lower `name_size`. The `vortex` card uses 50 for a 23 letter name.
+Stars and the link are filled in from `repo`. Optional extras: `note`, `stamp`, `smudge = true`, `under_fits`, `back_rows`, `side_note`, `side_size`, `side_step`, `sketch`. If the name is too long, lower `name_size`. The `vortex` card uses 50 for a 23 letter name.
+
+**Tape a pencil sketch on a work order.** Set `sketch` to `muffin`, `ember` or `shaker`, and `sketch_note` to a couple of words. `sketch_tilt` is optional. Give that card an `under_fits` line and leave off `stamp`, because the sketch sits where the stamp goes. The drawings are the functions above `SKETCHES` in `build.py`; add one there to get a new picture.
+
+**House calls** lists merged pull requests in other people's public repos, newest first, and updates itself. To give one a plainer name, add a line under `[cards.housecalls.names]`, like `"5rahim/seanime#964" = "Volume boost for the built-in player"`.
 
 Smaller projects can use `style = "drawer"` (see `rscripts`) or `style = "loaner"` for forks (see `seanime`).
 
@@ -95,6 +99,9 @@ Write these in curly brackets and the build fills them in. They work in cards, `
 | `{date}` | day the numbers were last fetched from GitHub (UTC) |
 | `{stars_REPO}` | stars on one repo, like `{stars_cordmuffin}` |
 | `{lua_REPO}` | Lua size of one repo, like `{lua_RScripts}` |
+| `{release_REPO}` | newest release of one repo, like `{release_Cindercord}`. Says `unreleased` if there isn't one |
+| `{plugins_REPO}` | plugin folders in that repo's `custom-creations`, like `{plugins_cordmuffin}` |
+| `{merged}` | pull requests merged into other people's repos |
 
 A GitHub Action (`.github/workflows/shop.yml`) rebuilds once a day, so the numbers stay fresh without you.
 
@@ -109,6 +116,7 @@ These are fixed drawings with room for a set amount. Going over the count gives 
 | `shelf_label` | one heading |
 | `work_order` | grows with the text |
 | `drawer` | 5 short lines |
+| `house_calls` | `show` jobs, 4 by default. Long names are cut with ... |
 | `loaner` | about 3 lines |
 | `manual` | grows with the text |
 | `rules` | 2 rules of 2 lines each, plus the scrawled one |

@@ -12,6 +12,7 @@ import shutil
 import string
 import subprocess
 import sys
+import time
 import tomllib
 import urllib.request
 import webbrowser
@@ -119,6 +120,8 @@ DEFS = """
 <filter id="small" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="SHADOW"/></filter>
 <filter id="paper" x="-6%" y="-10%" width="112%" height="125%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .15 0 0 0 0 .15 0 0 0 0 .2 0 0 0 .13 0" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="gg"/><feDropShadow in="SourceGraphic" dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity="SHADOW" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="gg"/></feMerge></filter>
 <filter id="brushed" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".008 .7" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="gg"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gg"/></feMerge></filter>
+<filter id="wobble" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="§bright_blue" stroke-opacity=".28" stroke-width=".8"/></pattern>
 <filter id="stamp" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.9" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
 """
 
@@ -562,12 +565,71 @@ def tag_path(x0, y0, x1, y1, cut=22):
     return f"M{x0 + cut} {y0}H{x1 - cut}L{x1} {y0 + cut}V{y1 - cut}L{x1 - cut} {y1}H{x0 + cut}L{x0} {y1 - cut}V{y0 + cut}Z"
 
 
+def muffin():
+    return (
+        '<path class="f" d="M36 70C26 54 40 38 54 42C58 24 84 18 98 32C114 28 130 42 124 56C134 62 130 76 120 76L40 76C34 76 32 72 36 70Z"/>'
+        '<path class="f" d="M44 78L54 118H106L116 78Z"/>'
+        '<path d="M36 70C26 54 40 38 54 42C58 24 84 18 98 32C114 28 130 42 124 56C134 62 130 76 120 76L40 76C34 76 32 72 36 70Z"/>'
+        '<path d="M44 78L54 118H106L116 78M58 79L65 117M73 79L76 117M88 79L86 117M102 79L96 117"/>'
+        '<path class="t" d="M50 70l10-12M58 72l14-17M68 72l10-12M104 70l12-14M112 71l8-9"/>'
+        '<g class="k"><circle cx="66" cy="46" r="4.5"/><circle cx="88" cy="40" r="4"/><circle cx="98" cy="56" r="4.5"/><circle cx="80" cy="58" r="3.5"/></g>'
+        '<path d="M104 106C122 104 136 112 130 122C124 132 60 124 36 126C20 127 14 118 18 106"/>'
+        '<path class="f" d="M9 90H27V100C27 106 9 106 9 100Z"/><path d="M9 90H27V100C27 106 9 106 9 100ZM13 90V79M23 90V79"/>'
+    )
+
+
+def ember():
+    return (
+        '<path class="f" d="M22 30H126V116H22Z"/><path d="M22 30H126V116H22ZM22 46H126"/>'
+        '<g class="k"><circle cx="31" cy="38" r="2.6"/><circle cx="40" cy="38" r="2.6"/><circle cx="49" cy="38" r="2.6"/></g>'
+        '<path class="p" d="M76 18C80 36 100 46 100 72C100 92 88 106 74 106C58 106 48 92 48 76C48 64 56 58 58 46C64 50 66 56 66 60C74 48 78 34 76 18Z"/>'
+        '<path d="M76 18C80 36 100 46 100 72C100 92 88 106 74 106C58 106 48 92 48 76C48 64 56 58 58 46C64 50 66 56 66 60C74 48 78 34 76 18Z"/>'
+        '<path d="M75 68C78 78 86 80 86 90C86 99 80 104 74 104C67 104 62 98 62 91C62 83 72 80 75 68Z"/>'
+        '<path class="t" d="M54 82l6 12M54 72l6 10M94 66l-5 14M96 78l-6 14"/>'
+        '<path d="M112 22l4-8M104 14l1-8M120 30l8-3M60 24l-3-7"/>'
+    )
+
+
+def shaker():
+    return (
+        '<g transform="rotate(-128 92 50)"><path class="f" d="M74 34H110L116 92H68Z"/><path d="M74 34H110L116 92C104 96 80 96 68 92Z"/>'
+        '<path class="p" d="M74 34C74 14 110 14 110 34Z"/><path d="M74 34C74 14 110 14 110 34ZM72 42H112"/>'
+        '<g class="k"><circle cx="84" cy="27" r="1.8"/><circle cx="92" cy="23" r="1.8"/><circle cx="100" cy="27" r="1.8"/></g>'
+        '<path class="t" d="M76 62l12 14M74 74l12 14M78 52l22 26M90 54l18 22"/></g>'
+        '<g class="k"><ellipse cx="34" cy="92" rx="6" ry="4.5"/><ellipse cx="58" cy="112" rx="6" ry="4.5"/><ellipse cx="74" cy="109" rx="6" ry="4.5"/><ellipse cx="92" cy="90" rx="5" ry="4"/></g>'
+        '<path d="M39 91V72L47 77M63 111V90L79 87V108M96 89V74L104 78"/>'
+        '<path class="t" d="M22 108v3M46 100v3M30 118v3M100 108v3M84 120v3M112 98v3"/>'
+    )
+
+
+SKETCHES = {"muffin": muffin, "ember": ember, "shaker": shaker}
+
+
+def sketch(c, o, top):
+    if o["sketch"] not in SKETCHES:
+        raise SystemExit(f'{o["_id"]}: sketch "{o["sketch"]}" doesn\'t exist. Choose from: {", ".join(SKETCHES)}')
+    x, y, w, h = 651, top - 18, 160, 176
+    c.css.append(
+        ".sk path,.sk circle,.sk ellipse{fill:none;stroke:§pencil;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}"
+        ".sk .t{stroke-width:1.2;opacity:.7}.sk .k>*{fill:§pencil}"
+        ".sk .f{fill:§label_paper;stroke:none}.sk .p{fill:§pencil;fill-opacity:.2;stroke:none}"
+        ".again{opacity:.35}"
+    )
+    art = SKETCHES[o["sketch"]]()
+    c.add(f'<g transform="rotate({o.get("sketch_tilt", 3)} {x + w / 2} {y + h / 2})">')
+    c.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="§label_paper" filter="url(#small)"/><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#grid)"/>')
+    c.add(f'<g class="sk" transform="translate({x + 6} {y + 8})" filter="url(#wobble)">{art}<g class="again" transform="translate(1.6 -1.2)">{art}</g></g>')
+    c.scrawl(x + w / 2, y + h - 12, o["sketch_note"], 28, "§pencil", "middle", limit=x + w)
+    c.add(f'<rect x="{x + 48}" y="{y - 11}" width="64" height="22" fill="§masking" fill-opacity=".82" transform="rotate(-3 {x + 80} {y})"/></g>')
+
+
 def work_order(th, d, o):
     c = Card(o["_id"], 840, 600, th)
     c.span = (8, 832)
     lx, vx = 76, 240
     right = 800
     vw = right - vx
+    head_right = 634 if o.get("sketch") else right
     eye_x = 46
     top = 34
     p = c.parts
@@ -575,24 +637,27 @@ def work_order(th, d, o):
 
     c.text(lx, top + 36, LABELS["work_order"], "c", 20)
     base = top + 96
-    name_w = c.text(lx, base, o["repo"], "s", o["name_size"], th["ink"], limit=630 if o.get("stamp") else right)
+    name_w = c.text(lx, base, o["repo"], "s", o["name_size"], th["ink"], limit=630 if o.get("stamp") else head_right)
     if o.get("note"):
-        c.scrawl(lx + name_w + 20, base - 6, o["note"], 36, th["scrawl_paper"], limit=right)
+        c.scrawl(lx + name_w + 20, base - 6, o["note"], 36, th["scrawl_paper"], limit=head_right)
 
     x = lx
     box_y = base + 16
     first_box = None
     stars = star_label(d, o["repo"])
-    for label in o["fits"] + stars:
+    labels = o["fits"] + stars
+    while o.get("sketch") and len(labels) > 2 and lx + sum(measure(t, "c", 20) + 32 for t in labels) - 10 > head_right + 12:
+        labels.pop(1)
+    for label in labels:
         w = measure(label, "c", 20) + 22
         c.add(f'<rect x="{x}" y="{box_y}" width="{w:.0f}" height="34" fill="none" stroke="{th["ink"]}" stroke-width="1.4"/>')
-        c.text(x + 11, box_y + 24, label, "c", 20, limit=right)
+        c.text(x + 11, box_y + 24, label, "c", 20, limit=head_right)
         first_box = first_box or (x, w)
         x += w + 10
     y = box_y + 34
     if o.get("under_fits"):
         c.add(f'<path d="M{lx + 34} {y + 28}c-8-6-11-14-10-24m-6 7l6-8 7 7" fill="none" stroke="{th["scrawl_paper"]}" stroke-width="2"/>')
-        c.scrawl(lx + 50, y + 34, o["under_fits"], 34, th["scrawl_paper"], limit=right)
+        c.scrawl(lx + 50, y + 34, o["under_fits"], 34, th["scrawl_paper"], limit=head_right)
         y += 42
     y += 14
 
@@ -628,7 +693,7 @@ def work_order(th, d, o):
     sw = o["sticker_width"]
     sx = lx - 10
     warn = wrap(o["warning"], "b", 20, sw - 56)
-    sh = 62 + len(warn) * 26
+    sh = 68 + len(warn) * 26
     sticker_top = y
     sticker = [
         f'<rect x="{sx}" y="{sticker_top}" width="{sw}" height="{sh}" fill="url(#hazard)" filter="url(#small)"/>',
@@ -668,6 +733,8 @@ def work_order(th, d, o):
         extras.extend(hold)
         extras.append("</g>")
     p[start:start] = extras
+    if o.get("sketch"):
+        sketch(c, o, top)
 
     c.h = bottom + 30
     idx = "".join(ch for ch in o["_id"] if ch.isalpha())
@@ -691,6 +758,8 @@ def work_order(th, d, o):
     c.alt += [f'{LABELS["get_it"]}: {url}.', f'{LABELS["warning"]}: {o["warning"]}']
     if side_lines:
         c.alt.append(" ".join(side_lines))
+    if o.get("sketch"):
+        c.alt.append(f'Pencil sketch: {o["sketch_note"]}')
     return c
 
 
@@ -774,6 +843,50 @@ def loaner(th, d, o):
     c.scrawl(570, y + 66, o["scrawl"], 36, "§pencil", "end", rot=-1, limit=580)
     star_count(d, o["repo"])
     c.alt = [f'{o["stamp"]}. {o["repo"]}. {o["text"]}', back, o["scrawl"]]
+    return c
+
+
+def shorten(text, font, size, width):
+    if measure(text, font, size) <= width:
+        return text
+    while text and measure(text + "...", font, size) > width:
+        text = text[:-1]
+    return text.rstrip() + "..."
+
+
+def house_calls(th, d, o):
+    jobs = d["_jobs"][: o.get("show", 4)]
+    step = 74
+    head = 148
+    foot = head + step * len(jobs)
+    c = Card(o["_id"], 840, foot + 84, th)
+    c.span = (4, 836)
+    c.add(f'<rect x="12" y="24" width="816" height="{foot + 44}" rx="12" fill="§clipboard" filter="url(#drop)"/>')
+    c.add(f'<rect x="12" y="24" width="816" height="{foot + 44}" rx="12" fill="§clipboard" filter="url(#brushed)"/>')
+    c.add(f'<g transform="rotate(.5 420 200)"><rect x="34" y="50" width="772" height="{foot + 4}" fill="{th["paper"]}" filter="url(#small)"/></g>')
+    c.add(f'<rect x="32" y="48" width="772" height="{foot + 4}" fill="{th["paper"]}" filter="url(#paper)"/>')
+    c.add('<path d="M318 18h60a42 14 0 0 1 84 0h60a8 8 0 0 1 8 8v34H310V26a8 8 0 0 1 8-8Z" fill="url(#steel)" stroke="§blade_edge" filter="url(#small)"/><circle cx="420" cy="20" r="8" fill="§clipboard"/><path d="M312 50H528" stroke="§blade_edge" stroke-width="2"/>')
+    c.add(screw(336, 38, 5) + screw(504, 38, 5))
+    c.text(56, 112, o["title"], "s", 46, limit=330)
+    c.text(780, 108, o["sub"], "c", 20, anchor="end")
+    c.alt = [f'{o["title"]}. {o["sub"]}']
+    names = o.get("names", {})
+    for i, job in enumerate(jobs):
+        y = head - 16 + i * step
+        c.add(f'<path d="M56 {y}H780" stroke="{th["ink"]}" stroke-opacity=".3"/>')
+        what = shorten(names.get(job["id"], job["title"]), "c", 20, 560)
+        repo = shorten(job["repo"], "b", 20, 560)
+        c.text(56, y + 30, repo, "b", 20, BLUE_TEXT)
+        c.text(56, y + 57, what, "c", 20)
+        tilt = (-4, 3, -2, 5)[i % 4]
+        c.add(f'<g transform="rotate({tilt} 712 {y + 37})" filter="url(#stamp)"><rect x="648" y="{y + 15}" width="128" height="44" rx="4" fill="none" stroke="{BLUE_TEXT}" stroke-width="3.5"/>')
+        c.text(712, y + 47, o["stamp"], "s", 28, BLUE_TEXT, "middle")
+        c.add("</g>")
+        c.alt.append(f'{repo}: {what}. {o["stamp"]}.')
+    y = head - 16 + len(jobs) * step
+    c.add(f'<path d="M56 {y}H780" stroke="{th["ink"]}" stroke-opacity=".3"/>')
+    c.scrawl(56, y + 42, o["scrawl"], 36, limit=780)
+    c.alt.append(o["scrawl"])
     return c
 
 
@@ -900,6 +1013,7 @@ def closer(th, d, o):
 STYLES = {
     "hero": hero, "key": key, "shelf_label": shelf_label, "work_order": work_order, "drawer": drawer,
     "loaner": loaner, "manual": manual, "rules": rules, "stock": stock, "timecard": timecard, "closer": closer,
+    "house_calls": house_calls,
 }
 
 
@@ -931,10 +1045,15 @@ def percent(part, whole):
     return "under 1%" if share < 0.5 else f"{share:.0f}%"
 
 
+def tidy(title):
+    title = re.sub(r"^\w+(\([^)]*\))?!?:\s*", "", re.sub(r"\s*[–—]\s*", ", ", title)).strip()
+    return title[:1].upper() + title[1:]
+
+
 def fetch():
     q = """query($login:String!,$cursor:String){user(login:$login){followers{totalCount}
       repositories(first:100,after:$cursor,ownerAffiliations:OWNER,privacy:PUBLIC){totalCount pageInfo{hasNextPage endCursor}
-      nodes{name isFork stargazerCount languages(first:30){edges{size node{name}}}}}}}"""
+      nodes{name isFork stargazerCount latestRelease{tagName} plugins:object(expression:"HEAD:custom-creations"){...on Tree{entries{type}}} languages(first:30){edges{size node{name}}}}}}}"""
     repos, cursor, followers, total = [], None, 0, 0
     while True:
         u = graphql(q, login=LOGIN, cursor=cursor)["user"]
@@ -952,6 +1071,13 @@ def fetch():
         for e in r["languages"]["edges"]:
             sizes[e["node"]["name"]] = sizes.get(e["node"]["name"], 0) + e["size"]
 
+    done = graphql(
+        """query($q:String!){search(query:$q,type:ISSUE,first:20){issueCount nodes{...on PullRequest{title number mergedAt repository{nameWithOwner isPrivate}}}}}""",
+        q=f"is:pr is:merged is:public author:{LOGIN} -user:{LOGIN}",
+    )["search"]
+    merged = [n for n in done["nodes"] if n and not n["repository"]["isPrivate"]]
+    merged.sort(key=lambda n: n["mergedAt"], reverse=True)
+
     cal = """query($login:String!,$from:DateTime,$to:DateTime){user(login:$login){contributionsCollection(from:$from,to:$to){contributionCalendar{totalContributions weeks{contributionDays{date contributionCount weekday}}}}}}"""
     now = datetime.datetime.now(datetime.timezone.utc)
     this_year = graphql(cal, login=LOGIN)["user"]["contributionsCollection"]["contributionCalendar"]
@@ -966,11 +1092,15 @@ def fetch():
         "date": today.isoformat(),
         "_weeks": weeks,
         "_sizes": sizes,
+        "merged": str(done["issueCount"]),
+        "_jobs": [{"id": f'{n["repository"]["nameWithOwner"]}#{n["number"]}', "repo": n["repository"]["nameWithOwner"], "title": tidy(n["title"])} for n in merged],
     }
     for r in repos:
         lua = sum(e["size"] for e in r["languages"]["edges"] if e["node"]["name"] in ("Lua", "Luau"))
         data.setdefault(f'stars_{r["name"]}', str(r["stargazerCount"]))
         data.setdefault(f'lua_{r["name"]}', short_size(lua))
+        data.setdefault(f'release_{r["name"]}', (r["latestRelease"] or {}).get("tagName", "unreleased"))
+        data.setdefault(f'plugins_{r["name"]}', str(sum(e["type"] == "tree" for e in (r["plugins"] or {}).get("entries", []))))
     return data
 
 
@@ -1149,12 +1279,17 @@ def preview(d, open_it):
         path.write_text(page, encoding="utf-8")
         pages.append(path)
         if browser:
+            path.with_suffix(".png").unlink(missing_ok=True)
             subprocess.run(
                 [browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
                  "--force-prefers-reduced-motion", f"--window-size=1280,{tall + 400}", f"--screenshot={path.with_suffix('.png')}",
                  "--virtual-time-budget=8000", path.as_uri()],
                 check=True, capture_output=True,
             )
+            for _ in range(100):
+                if path.with_suffix(".png").exists():
+                    break
+                time.sleep(0.1)
     print("preview:", PREVIEW)
     if open_it:
         webbrowser.open(pages[0].as_uri())
