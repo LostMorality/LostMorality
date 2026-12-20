@@ -22,7 +22,7 @@
 
 <a href="#"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stock-dark.svg"><img src="assets/stock-light.svg" width="100%" alt="Stock on hand. Forks not counted. Not my stock. Rust 63%. Most of that is Sunbird&#x27;s. Lua and Luau 18%. Too much time on Roblox. TypeScript 14%. Checks your work. JavaScript 1%. Doesn&#x27;t check anything."></picture></a>
 
-<a href="https://github.com/LostMorality?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/timecard-dark.svg"><img src="assets/timecard-light.svg" width="100%" alt="Time card. Name: Pops. Department: me. Contributions: 1,185. Overtime: all of it. Public repos: 17. Some of them loaners. Stars: 13. Wasn&#x27;t counting. Filled in daily by a machine. I don&#x27;t do paperwork. Last filled in: 2026-12-20. Bigger hole, busier day."></picture></a>
+<a href="https://github.com/LostMorality?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/timecard-dark.svg"><img src="assets/timecard-light.svg" width="100%" alt="Time card. Name: Pops. Department: me. Contributions: 1,186. Overtime: all of it. Public repos: 17. Some of them loaners. Stars: 13. Wasn&#x27;t counting. Filled in daily by a machine. I don&#x27;t do paperwork. Last filled in: 2026-12-20. Bigger hole, busier day."></picture></a>
 
 <a href="#"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/closer-dark.svg"><img src="assets/closer-light.svg" width="100%" alt="Closed. Knock loud. I&#x27;m in the back. Bugs, questions, anything: message me on Discord, nolifepops. Skip the GitHub issues. Tell me what broke and what you tried. Forgot to turn that off. Did you eat?"></picture></a>
 
