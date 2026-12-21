@@ -64,7 +64,7 @@ sticker_tilt = 0.8
 
 Stars and the link are filled in from `repo`. Optional extras: `note`, `stamp`, `smudge = true`, `under_fits`, `back_rows`, `side_note`, `side_size`, `side_step`, `sketch`. If the name is too long, lower `name_size`. The `vortex` card uses 50 for a 23 letter name.
 
-**Tape a pencil sketch on a work order.** Set `sketch` to `muffin`, `ember` or `shaker`, and `sketch_note` to a couple of words. `sketch_tilt` is optional. Give that card an `under_fits` line and leave off `stamp`, because the sketch sits where the stamp goes. The drawings are the functions above `SKETCHES` in `build.py`; add one there to get a new picture.
+**Tape a pencil sketch on a work order.** Set `sketch` to `muffin`, `ember`, `shaker` or `chili`, and `sketch_note` to a couple of words. `sketch_tilt` is optional. Give that card an `under_fits` line and leave off `stamp`, because the sketch sits where the stamp goes. The drawings are the functions above `SKETCHES` in `build.py`; add one there to get a new picture.
 
 **House calls** lists merged pull requests in other people's public repos, newest first, and updates itself. To give one a plainer name, add a line under `[cards.housecalls.names]`, like `"5rahim/seanime#964" = "Volume boost for the built-in player"`.
 

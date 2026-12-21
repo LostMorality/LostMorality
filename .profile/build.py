@@ -602,7 +602,19 @@ def shaker():
     )
 
 
-SKETCHES = {"muffin": muffin, "ember": ember, "shaker": shaker}
+def chili():
+    return (
+        '<path class="p" d="M96 34C116 40 118 66 102 86C84 108 52 118 24 108C50 104 66 92 72 72C76 56 78 32 96 34Z"/>'
+        '<path d="M96 34C116 40 118 66 102 86C84 108 52 118 24 108C50 104 66 92 72 72C76 56 78 32 96 34Z"/>'
+        '<path class="f" d="M78 42C82 28 104 24 114 42C108 40 106 46 102 44C98 42 94 48 90 45C86 42 82 46 78 42Z"/>'
+        '<path d="M78 42C82 28 104 24 114 42C108 40 106 46 102 44C98 42 94 48 90 45C86 42 82 46 78 42ZM97 30C96 20 100 14 110 12"/>'
+        '<path class="t" d="M100 56C100 70 92 84 78 94M92 58C90 72 84 82 72 92M106 60l-3 12"/>'
+        '<path class="f" d="M34 40V78L43 70L50 85L57 82L50 67L62 66Z"/><path d="M34 40V78L43 70L50 85L57 82L50 67L62 66Z"/>'
+        '<path d="M26 34l-7-7M36 29V19M24 46H14"/>'
+    )
+
+
+SKETCHES = {"muffin": muffin, "ember": ember, "shaker": shaker, "chili": chili}
 
 
 def sketch(c, o, top):

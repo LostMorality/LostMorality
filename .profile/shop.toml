@@ -5,6 +5,7 @@ page = [
   "cordmuffin",
   "cindercord",
   "spicetify",
+  "spicyeasy",
   "rscripts",
   "housecalls",
   "about",
@@ -24,7 +25,7 @@ footer = "Discord: `{discord}`"
 skip_in_stats = ["LostMorality", "Texmancer"]
 
 [github]
-bio = "Goes by {owner}. Mostly Roblox and Discord, plus random projects, built with a lot of AI. Put it back where you found it. (discord: {discord})"
+bio = "Goes by {owner}. Mostly Roblox, Discord and Spotify, plus random projects, built with a lot of AI. Put it back where you found it. (discord: {discord})"
 
 [github.descriptions]
 Cindercord = "Equicord plugins and themes for Discord Phoenix, Discord's new native desktop app. Windows installer, updates itself. Built on Sunbird (aka phoenix-unlocker) and Equicord. Client mods break Discord's terms."
@@ -118,7 +119,7 @@ roller_shade = "#A69BCB"
 style = "hero"
 name = "{owner}"
 aka = "Also answers to {login}."
-lead = "Mostly Roblox and Discord."
+lead = "Roblox, Discord and Spotify."
 sub = "The rest is random projects."
 badge = "Owner on site."
 tape = [
@@ -130,7 +131,7 @@ tape = [
 wall = [
   ["Roblox", "hammer"],
   ["Discord", "screwdriver"],
-  ["Random", "roller"],
+  ["Spotify", "roller"],
   ["Missing", "wrench"],
 ]
 corner_note = "I know it was you."
@@ -208,13 +209,34 @@ sketch_tilt = 2
 fits = ["Fits Spotify", "JavaScript", "{release_spicetify-extensions}"]
 under_fits = "Goes to 200%. Mind your ears."
 rows = [
-  ["Came in with", "Spotify on the computer is missing things the phone has. And it's too quiet."],
-  ["What I did", "Swipe Feed finds you new music in short previews. Volume Boost goes past 100% without crackling. Discord Status shows your song."],
+  ["Came in with", "Spotify on the computer is plain, too quiet, and missing things the phone has."],
+  ["What I did", "Wallpaper Studio makes your own picture, GIF or video the theme. Discover Feed lets you swipe through short previews for new music. Volume Boost goes past 100% without crackling. Discord Status shows your song."],
 ]
 back = "Yes. Remove it in the Marketplace. Helpers uninstall like any app."
 warning = "Needs Spicetify. Volume Boost and Discord Status are Windows only, and each needs a small helper program."
 sticker_width = 730
 sticker_tilt = 0.6
+
+[cards.spicyeasy]
+style = "work_order"
+repo = "SpicyEasy"
+name_size = 56
+sketch = "chili"
+sketch_note = "Mild to Max."
+sketch_tilt = -2.5
+fits = ["Fits Windows", "Batch", "{release_SpicyEasy}"]
+under_fits = "One file. No typing commands."
+rows = [
+  ["Came in with", "Spicetify takes typed commands to set up. Then Spotify updates and undoes it."],
+  ["What I did", "Put it in one file with a menu. Press a number and it installs Spicetify, blocks the ads or fixes the usual problems. After that it keeps itself updated."],
+]
+back = "Yes. Press 4 and Spotify goes back to normal."
+warning = "Blocking ads is against Spotify's terms. It only stops ads. It doesn't get you Premium."
+sticker_width = 590
+sticker_tilt = -0.8
+side_note = ["Press 1.", "Then go", "sit down."]
+side_size = 31
+side_step = 29
 
 [cards.vortex]
 style = "work_order"
@@ -277,7 +299,7 @@ model = "Model: {owner}. In service on GitHub since November 2024."
 question = "Has a life?"
 answers = [["Yes", false], ["No", true]]
 unit_title = "About this unit"
-unit_text = "Works mostly on Roblox and Discord. Everything else is random projects. When something bugs him, he builds something for it, then hands it out."
+unit_text = "Works mostly on Roblox, Discord and Spotify. Everything else is random projects. When something bugs him, he builds something for it, then hands it out."
 unit_notes = ["Not your dad.", "Back that up first."]
 tools_title = "Power tools"
 tools_intro = "Uses AI for pretty much everything:"
