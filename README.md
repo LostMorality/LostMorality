@@ -22,7 +22,7 @@
 
 <a href="#"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stock-dark.svg"><img src="assets/stock-light.svg" width="100%" alt="What I code in. Only counts my own projects. Rust 63%. Mostly Sunbird&#x27;s code. Lua and Luau 16%. For Roblox scripts. TypeScript 13%. For Discord plugins. JavaScript 3%. For Spotify add-ons."></picture></a>
 
-<a href="https://github.com/LostMorality?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/timecard-dark.svg"><img src="assets/timecard-light.svg" width="100%" alt="My activity. Name: Pops. Contributions in the last year: 1,352. Projects: 18. Stars: 16. Last updated: 2026-12-22 Updates itself every day."></picture></a>
+<a href="https://github.com/LostMorality?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/timecard-dark.svg"><img src="assets/timecard-light.svg" width="100%" alt="My activity. Name: Pops. Contributions in the last year: 1,354. Projects: 18. Stars: 16. Last updated: 2026-12-22 Updates itself every day."></picture></a>
 
 <a href="https://discord.com/users/221807880053981184"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/closer-dark.svg"><img src="assets/closer-light.svg" width="100%" alt="Need help?. Something broke? Got a question? Message me on Discord. My name there is nolifepops. Tell me what broke and what you tried."></picture></a>
 
