@@ -91,6 +91,8 @@ amber = "#FFB85C"
 amber_soft = "#FFD9A0"
 door = "#17181F"
 door_panel = "#262833"
+shade = "#07070B"
+shade_edge = "#4A4266"
 tape = "#15141B"
 eyelet = "#0E0F14"
 hazard_black = "#0B0B10"
@@ -117,12 +119,14 @@ roller_shade = "#A69BCB"
 
 [cards.hero]
 style = "hero"
+prefix = "Anti-"
 name = "{owner}"
 aka = "Also answers to {login}."
 lead = "Roblox, Discord and Spotify."
 sub = "The rest is random projects."
 badge = "Owner on site."
 tape = [
+  "Bad show. Bad show indeed.",
   "Mind the cords.",
   "Check the version first.",
   "Nobody asked. I fixed it anyway.",
@@ -132,9 +136,9 @@ wall = [
   ["Roblox", "hammer"],
   ["Discord", "screwdriver"],
   ["Spotify", "roller"],
-  ["Missing", "wrench"],
+  ["Erased", "erased"],
 ]
-corner_note = "I know it was you."
+corner_note = "Wasn't me."
 late_note = { dark = "It's late. Go to bed.", light = "Go outside. One of us should." }
 
 [cards.keys-a]
@@ -163,8 +167,6 @@ words = "Everything else: random projects"
 style = "work_order"
 repo = "cordmuffin"
 name_size = 56
-note = "Yes, really."
-smudge = true
 sketch = "muffin"
 sketch_note = "Muffin, corded."
 fits = ["Fits Discord", "TypeScript", "{release_cordmuffin}"]
@@ -186,18 +188,15 @@ sketch = "ember"
 sketch_note = "Still warm."
 sketch_tilt = -2.5
 fits = ["Fits Windows", "{release_Cindercord}"]
-under_fits = "Got an installer now. Told you."
+under_fits = "One button installer. Updates itself."
 rows = [
   ["Came in with", "Discord built a new native app, Phoenix. Equicord's plugins and themes don't run in it."],
   ["What I did", "Built the bridge, on top of Sunbird, aka phoenix-unlocker. It brings your Equicord themes over and builds Equicord's plugins on your PC. Each plugin says how well it works before you install it."],
 ]
-back = "Yes. One command removes it. Discord itself isn't changed."
+back = "Yes. Uninstall it like any app. Your normal Discord isn't touched."
 warning = "Client mods break Discord's terms, and Phoenix is new, so expect rough edges. Use an alt account."
-sticker_width = 590
+sticker_width = 730
 sticker_tilt = -0.7
-side_note = ["Updates", "itself. So", "should you."]
-side_size = 31
-side_step = 29
 
 [cards.spicetify]
 style = "work_order"
@@ -232,11 +231,8 @@ rows = [
 ]
 back = "Yes. Press 4 and Spotify goes back to normal."
 warning = "Blocking ads is against Spotify's terms. It only stops ads. It doesn't get you Premium."
-sticker_width = 590
+sticker_width = 730
 sticker_tilt = -0.8
-side_note = ["Press 1.", "Then go", "sit down."]
-side_size = 31
-side_step = 29
 
 [cards.vortex]
 style = "work_order"
@@ -295,12 +291,12 @@ scrawl = "Go thank them. They earned it."
 [cards.about]
 style = "manual"
 title = "Owner's manual"
-model = "Model: {owner}. In service on GitHub since November 2024."
-question = "Has a life?"
+model = "Model: Anti-{owner}. In service on GitHub since November 2024."
+question = "The nice Pops?"
 answers = [["Yes", false], ["No", true]]
 unit_title = "About this unit"
-unit_text = "Works mostly on Roblox, Discord and Spotify. Everything else is random projects. When something bugs him, he builds something for it, then hands it out."
-unit_notes = ["Not your dad.", "Back that up first."]
+unit_text = "Works mostly on Roblox, Discord and Spotify. Everything else is random projects. When something is broken or missing, it gets built here, then handed out."
+unit_notes = ["Not your dad."]
 tools_title = "Power tools"
 tools_intro = "Uses AI for pretty much everything:"
 tools = [
@@ -310,13 +306,13 @@ tools = [
 ]
 tools_outro = "Now you don't have to ask."
 tools_notes = ["If the code breaks,", "that's still on me."]
-issues_title = "Known issues"
-issues_head = ["Issue", "Status"]
-issues = [
-  ["Seen as a jerk", "Won't fix"],
-  ["Seen as an outcast", "Duplicate"],
-  ["Bedside manner", "Not covered"],
-  ["Thank yous", "Can't reproduce"],
+reviews_title = "Reviews I've left"
+reviews_head = ["Subject", "Rating", "Comments"]
+reviews = [
+  ["Discord HDR streams", 1, "Washed out. Fixed it."],
+  ["Spotify's volume", 1, "Stops at 100%. Why?"],
+  ["Typed commands", 1, "Made a menu instead."],
+  ["This rating system", 1, "Won't go below one."],
 ]
 
 [cards.rules]
@@ -346,9 +342,9 @@ title = "Time card"
 name = "Name: {owner}"
 department = "Department: me"
 columns = [
-  ["Contributions", "{contributions}", "Overtime: all of it."],
-  ["Public repos", "{repos}", "Some of them loaners."],
-  ["Stars", "{stars_total}", "Wasn't counting."],
+  ["Contributions", "{contributions}"],
+  ["Public repos", "{repos}"],
+  ["Stars", "{stars_total}"],
 ]
 legend = "Bigger hole, busier day."
 filled = "Last filled in: {date}"
@@ -358,7 +354,6 @@ machine = "Filled in daily by a machine. I don't do paperwork."
 style = "closer"
 sign = "Closed"
 scrawl = ["Knock loud.", "I'm in the back."]
-note = "Bugs, questions, anything: message me on Discord, {discord}. Skip the GitHub issues."
+note = "Bugs, questions, anything: message me on Discord, {discord}."
 note_bold = "Tell me what broke and what you tried."
 lit = "Forgot to turn that off."
-food = "Did you eat?"

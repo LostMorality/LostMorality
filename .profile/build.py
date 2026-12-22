@@ -307,6 +307,28 @@ def wrench(fill):
     )
 
 
+def erased(c, th):
+    c.defs.append(f'<clipPath id="gone">{wrench("#000")}</clipPath>')
+    c.css.append(
+        ".gl{animation:gl 7s steps(1) infinite}.gm{animation:gl 7s steps(1) -3s infinite}"
+        "@keyframes gl{0%,86%{transform:none;opacity:1}88%{transform:translateX(4px)}91%{transform:translateX(-3px);opacity:.35}94%{transform:none}97%{opacity:.5}}"
+    )
+    dice = random.Random(11)
+    solid, loose = [], []
+    for gx in range(-27, 27, 6):
+        for gy in range(0, 92, 6):
+            fade = (58 - gy) / 58 * 0.8 + gx / 27 * 0.2
+            if dice.random() > fade:
+                solid.append(f"M{gx} {gy}h6v6h-6z")
+    for _ in range(16):
+        size = dice.choice((3, 4, 6))
+        loose.append(f"M{dice.randint(-2, 30)} {dice.randint(-8, 52)}h{size}v{size}h-{size}z")
+    return (
+        f'{wrench(th["lilac"])}<g clip-path="url(#gone)"><path class="gl" d="{"".join(solid)}" fill="§white"/></g>'
+        f'<path class="gm" d="{"".join(loose)}" fill="§white"/>'
+    )
+
+
 def hero(th, d, o):
     c = Card(o["_id"], 840, 400, th)
     c.span = (-2, 842)
@@ -344,7 +366,10 @@ def hero(th, d, o):
     c.add(screw(46, 344, 4) + screw(254, 344, 4))
     c.text(150, 351, o["badge"], "b", 20, "§white", "middle", limit=266)
 
-    c.text(290, 132, o["name"], "s", 130, th["on_board"], limit=650)
+    name_x = 290
+    if o.get("prefix"):
+        name_x += c.scrawl(286, 122, o["prefix"], 66, th["scrawl_board"], rot=-5, limit=450) + 2
+    c.text(name_x, 132, o["name"], "s", 130, th["on_board"], limit=650)
     c.text(292, 180, o["aka"], "c", 20, th["dim"], limit=650)
     c.text(292, 222, o["lead"], "b", 20, th["on_board"], limit=650)
     c.text(292, 250, o["sub"], "c", 20, th["on_board"], limit=650)
@@ -373,7 +398,7 @@ def hero(th, d, o):
 
     if len(o["wall"]) > 4:
         warnings.append(f'{o["_id"]}: the tool wall holds 4, and you have {len(o["wall"])}.')
-    tools = {"hammer": hammer, "screwdriver": screwdriver, "roller": roller, "wrench": None}
+    tools = {"hammer": hammer, "screwdriver": screwdriver, "roller": roller, "erased": None}
     spots = [(695, 30), (785, 30), (695, 172), (785, 172)]
     for (x, y), (label, tool_name) in zip(spots, o["wall"]):
         if tool_name not in tools:
@@ -384,17 +409,17 @@ def hero(th, d, o):
             c.add(f'<path d="M{x} {y - 8}v14" stroke="§steel_dark" stroke-width="3" stroke-linecap="round"/>')
             c.add(f'<g transform="translate({x} {y})" filter="url(#small)">{tool()}</g>')
         else:
-            c.add(f'<g transform="translate({x} {y})">{wrench(th["lilac"])}</g>')
+            c.add(f'<g transform="translate({x} {y})">{erased(c, th)}</g>')
         plate = measure(label, "b", 15) + 12
         c.add(f'<rect x="{x - plate / 2:.1f}" y="{y + 92}" width="{plate:.1f}" height="23" rx="2" fill="{th["banner"]}"/>')
         c.text(x, y + 108, label, "b", 15, TAPE_TEXT, "middle")
     c.scrawl(818, 360, o["corner_note"], 28, th["scrawl_board"], "end", limit=822)
     late = o["late_note"][th["name"]]
     c.scrawl(290, 380, late, 36, th["scrawl_board"], limit=818 - measure(o["corner_note"], "r", 28) - 4)
-    hung = [label for label, tool_name in o["wall"] if tool_name != "wrench"]
-    gone = " The wrench is missing." if len(hung) < len(o["wall"]) else ""
+    hung = [label for label, tool_name in o["wall"] if tool_name != "erased"]
+    gone = " The wrench has been erased." if len(hung) < len(o["wall"]) else ""
     c.alt = [
-        o["name"], o["aka"], f'{o["lead"]} {o["sub"]}', o["badge"],
+        o.get("prefix", "") + o["name"], o["aka"], f'{o["lead"]} {o["sub"]}', o["badge"],
         "Label tape: " + " ".join(lines), f'Tool wall: {", ".join(hung)}.{gone}', o["corner_note"], late,
     ]
     return c
@@ -475,6 +500,15 @@ def key(th, d, o):
     return c
 
 
+def star_path(cx, cy, r):
+    points = []
+    for i in range(10):
+        a = math.pi * i / 5 - math.pi / 2
+        reach = r if i % 2 == 0 else r * 0.45
+        points.append(f"{cx + reach * math.cos(a):.1f} {cy + reach * math.sin(a):.1f}")
+    return "M" + "L".join(points) + "Z"
+
+
 def manual(th, d, o):
     c = Card(o["_id"], 840, 640, th)
     c.span = (26, 830)
@@ -526,15 +560,18 @@ def manual(th, d, o):
     y += 22
     c.add(f'<path d="M74 {y}H800" stroke="{th["ink"]}" stroke-opacity=".35"/>')
     y += 30
-    c.text(74, y, o["issues_title"], "b", 20)
+    c.text(74, y, o["reviews_title"], "b", 20)
     y += 10
     c.add(f'<rect x="74" y="{y}" width="726" height="30" fill="{th["ink"]}"/>')
-    c.text(86, y + 22, o["issues_head"][0], "b", 20, TAPE_TEXT)
-    c.text(520, y + 22, o["issues_head"][1], "b", 20, TAPE_TEXT)
+    for x, head in zip((86, 336, 476), o["reviews_head"]):
+        c.text(x, y + 22, head, "b", 20, TAPE_TEXT, limit=800)
     y += 30
-    for issue, status in o["issues"]:
-        c.text(86, y + 22, issue, "c", 20, limit=510)
-        c.text(520, y + 22, status, "b", 20, BLUE_TEXT, limit=800)
+    for thing, stars, words in o["reviews"]:
+        c.text(86, y + 22, thing, "c", 20, limit=330)
+        for i in range(5):
+            look = f'fill="{BLUE_TEXT}"' if i < stars else f'fill="none" stroke="{th["ink"]}" stroke-opacity=".45" stroke-width="1.2"'
+            c.add(f'<path d="{star_path(346 + i * 22, y + 16, 9)}" {look}/>')
+        c.text(476, y + 22, words, "b", 20, BLUE_TEXT, limit=800)
         y += 31
         c.add(f'<path d="M74 {y}H800" stroke="{th["ink"]}" stroke-opacity=".3"/>')
     bottom = y + 22
@@ -551,12 +588,12 @@ def manual(th, d, o):
     answers = " ".join(f'{label} {"ticked" if on else "unticked"}.' for label, on in o["answers"])
     on = ", ".join(label.lower() for label, state in ticks if state)
     off = ", ".join(label.lower() for label, state in ticks if not state)
-    issues = " ".join(f"{a}, {b[0].lower()}{b[1:]}." for a, b in o["issues"])
+    reviews = " ".join(f"{thing}, {stars} out of 5. {words}" for thing, stars, words in o["reviews"])
     c.alt = [
         o["title"], o["model"], f'{o["question"]} {answers}',
         f'{o["unit_title"]}: {o["unit_text"]}', " ".join(o["unit_notes"]),
         f'{o["tools_title"]}: {o["tools_intro"].rstrip(":")}. Ticked: {on}. Not ticked: {off}. {o["tools_outro"]}',
-        " ".join(o["tools_notes"]), f'{o["issues_title"]}: {issues}',
+        " ".join(o["tools_notes"]), f'{o["reviews_title"]}: {reviews}',
     ]
     return c
 
@@ -931,10 +968,11 @@ def stock(th, d, o):
 
 
 def timecard(th, d, o):
-    c = Card(o["_id"], 840, 408, th)
+    lift = 0 if any(len(column) > 2 for column in o["columns"]) else 32
+    c = Card(o["_id"], 840, 408 - lift, th)
     c.span = (4, 836)
     pitch = 14.4
-    grid_x, grid_y = 42, 238
+    grid_x, grid_y = 42, 238 - lift
     weeks = d["_weeks"]
     top = max((day["c"] for week in weeks for day in week), default=1) or 1
     holes = []
@@ -942,7 +980,7 @@ def timecard(th, d, o):
         for day in week:
             r = 2.3 + 3.6 * min(1, math.sqrt(day["c"] / top)) if day["c"] else 1.4
             holes.append(f'<circle cx="{grid_x + w * pitch:.1f}" cy="{grid_y + day["w"] * pitch:.1f}" r="{r:.1f}"/>')
-    shape = "M34 12H806L828 34V394H12V34Z"
+    shape = f"M34 12H806L828 34V{394 - lift}H12V34Z"
     c.defs.append(
         f'<mask id="punch" maskUnits="userSpaceOnUse" x="0" y="0" width="840" height="408"><rect width="840" height="408" fill="#fff"/><g fill="#000">{"".join(holes)}</g></mask>'
     )
@@ -957,17 +995,31 @@ def timecard(th, d, o):
     c.add(f'<path d="M36 84H804" stroke="{th["ink"]}" stroke-opacity=".4"/>')
     if len(o["columns"]) > 3:
         warnings.append(f'{o["_id"]}: holds 3 columns, and you have {len(o["columns"])}.')
-    for x, (label, value, note) in zip((36, 300, 564), o["columns"]):
+    for x, (label, value, *note) in zip((36, 300, 564), o["columns"]):
         c.text(x, 114, label, "c", 20, limit=x + 250)
         c.text(x, 170, value, "s", 54, BLUE_TEXT if x == 36 else th["ink"], limit=x + 250)
-        c.scrawl(x, 206, note, 31, th["scrawl_paper"], limit=x + 250)
-    c.text(36, 352, o["legend"], "c", 20)
-    c.text(804, 352, o["filled"], "c", 20, anchor="end")
-    c.text(36, 378, o["machine"], "c", 20, limit=804)
+        if note:
+            c.scrawl(x, 206, note[0], 31, th["scrawl_paper"], limit=x + 250)
+    c.text(36, 352 - lift, o["legend"], "c", 20)
+    c.text(804, 352 - lift, o["filled"], "c", 20, anchor="end")
+    c.text(36, 378 - lift, o["machine"], "c", 20, limit=804)
     c.alt = [f'{o["title"]}. {o["name"]}. {o["department"]}.']
-    c.alt += [f"{label}: {value}. {note}" for label, value, note in o["columns"]]
+    c.alt += [f"{label}: {value}. {' '.join(note)}" for label, value, *note in o["columns"]]
     c.alt += [f'{o["machine"]} {o["filled"]}.', o["legend"]]
     return c
+
+
+def lurker(x, y):
+    collar = "M-78 130C-80 88 -70 64 -52 48L-72 22L-52 28L-58 4L-34 24H34L58 4L52 28L72 22L52 48C70 64 80 88 78 130Z"
+    return (
+        f'<g transform="translate({x} {y})">'
+        f'<path d="{collar}" fill="§shade" stroke="§shade_edge" stroke-width="1.6" stroke-linejoin="round"/>'
+        '<path d="M0 -52C32 -52 47 -30 46 -4C45 24 28 44 0 44C-28 44 -45 24 -46 -4C-47 -30 -32 -52 0 -52Z" fill="§shade" stroke="§shade_edge" stroke-width="1.6"/>'
+        '<g fill="§white"><path d="M-5 32L9 32L3 50L15 48L-3 78L1 60L-10 63Z"/>'
+        '<path d="M0 14C-8 8 -20 10 -34 24C-24 21 -10 25 0 19C10 25 24 21 34 24C20 10 8 8 0 14Z"/>'
+        '<path d="M-7 -18L-36 -31L-46 -28L-34 -24L-8 -12ZM7 -18L36 -31L46 -28L34 -24L8 -12Z"/></g>'
+        '<g class="eyes" fill="§white"><path d="M-7 -7C-10 5 -26 6 -31 -14Z"/><path d="M7 -7C10 5 26 6 31 -14Z"/></g></g>'
+    )
 
 
 def closer(th, d, o):
@@ -983,7 +1035,7 @@ def closer(th, d, o):
     c.add('<rect x="2" y="70" width="14" height="60" rx="3" fill="url(#steel)"/><rect x="2" y="280" width="14" height="60" rx="3" fill="url(#steel)"/>')
 
     c.add(f'<g class="lit" clip-path="url(#door)"><rect x="8" y="8" width="824" height="388" fill="url(#pool)"/></g>')
-    c.add(f'<g class="eyes"><ellipse cx="470" cy="70" rx="9" ry="6" fill="{"§bright_blue"}"/><ellipse cx="510" cy="70" rx="9" ry="6" fill="§bright_blue"/></g>')
+    c.add(f'<g clip-path="url(#door)">{lurker(350, 306)}</g>')
 
     c.add('<path d="M120 14L170 70M280 14L230 70" stroke="§blade_edge" stroke-width="3" stroke-dasharray="7 4"/><circle cx="120" cy="14" r="4" fill="§blade_edge"/><circle cx="280" cy="14" r="4" fill="§blade_edge"/>')
     c.add('<rect x="70" y="68" width="260" height="110" rx="5" fill="§label_paper" filter="url(#small)"/><rect x="78" y="76" width="244" height="94" rx="3" fill="none" stroke="§dark_ink" stroke-width="2"/>')
@@ -1013,12 +1065,13 @@ def closer(th, d, o):
     c.add('<g class="lit">')
     c.scrawl(428, tape_y + h + 54, o["lit"], 44, AMBER, limit=810)
     c.add("</g>")
-    c.scrawl(790, 372, o["food"], 31, AMBER_SOFT, "end", limit=810)
+    if o.get("food"):
+        c.scrawl(790, 372, o["food"], 31, AMBER_SOFT, "end", limit=810)
     c.css.append(
         ".lit{animation:lit 24s linear infinite}@keyframes lit{0%,88.9%{opacity:1}89%,99.3%{opacity:0}99.4%,100%{opacity:1}}"
-        ".eyes{opacity:0;animation:eyes 24s linear infinite}@keyframes eyes{0%,89%{opacity:0}89.5%,93%{opacity:1}93.2%,93.9%{opacity:0}94%,99.2%{opacity:1}99.3%,100%{opacity:0}}"
+        ".eyes{animation:eyes 24s linear infinite}@keyframes eyes{0%,40%{opacity:1}40.3%,40.9%{opacity:0}41.2%,93%{opacity:1}93.2%,93.9%{opacity:0}94.2%,100%{opacity:1}}"
     )
-    c.alt = [f'{o["sign"]}. {" ".join(o["scrawl"])}', o["note"], o["note_bold"], o["lit"], o["food"]]
+    c.alt = [f'{o["sign"]}. {" ".join(o["scrawl"])}', o["note"], o["note_bold"], o["lit"], o.get("food", ""), "A caped figure with white eyes is standing in the dark."]
     return c
 
 

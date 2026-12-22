@@ -25,7 +25,7 @@ Run these from the top of the repo.
 
 The preview is a fake GitHub page, dark and light, in `.profile/preview/`. That folder never gets uploaded.
 
-The PNG pictures are stills, so moving parts don't show: only the first tape message appears, and the eyes on the closer stay hidden. Open the HTML page to see them move.
+The PNG pictures are stills, so moving parts don't show: only the first tape message appears, and the figure on the closer doesn't blink. Open the HTML page to see them move.
 
 Going live takes two commands if you changed the bio or a repo description: `--publish --yes` for the page, `--apply-github --yes` for those.
 
@@ -76,7 +76,7 @@ Smaller projects can use `style = "drawer"` (see `rscripts`) or `style = "loaner
 
 **Change colours.** `[theme.dark]` and `[theme.light]` hold the colours that differ between GitHub's dark and light modes. `[colors]` holds the ones shared by both, like steel, amber and the pencil purple.
 
-There are two blues, both in `[colors]`. `brand_blue` is the sign plates, stamps, links and "Goes back?" text. `bright_blue` is the hazard stripes and the eyes behind the closed door.
+There are two blues, both in `[colors]`. `brand_blue` is the sign plates, stamps, links and "Goes back?" text. `bright_blue` is the hazard stripes. `shade` and `shade_edge` are the figure behind the closed door.
 
 **Change fonts.** Put the `.ttf` in `.profile/fonts/` and point to it in `[fonts]`. Widths are measured from the real font, so run with `--strict` afterwards to catch anything that no longer fits. Then look at the preview too: a wider font can crowd things the warnings can't see, like stamps and signs. Static fonts only, and check the licence allows embedding.
 
@@ -111,18 +111,18 @@ These are fixed drawings with room for a set amount. Going over the count gives 
 
 | Style | Room for |
 | --- | --- |
-| `hero` | 1 name, 2 lines, any number of tape messages (they take turns), 4 spots on the tool wall (`hammer`, `screwdriver`, `roller`, `wrench` for the empty outline) |
+| `hero` | 1 name, 2 lines, any number of tape messages (they take turns), 4 spots on the tool wall (`hammer`, `screwdriver`, `roller`, `erased` for the tool that is dissolving). `prefix` is optional: a handwritten word in front of the name |
 | `key` | a small word and a big word |
 | `shelf_label` | one heading |
 | `work_order` | grows with the text |
 | `drawer` | 5 short lines |
 | `house_calls` | `show` jobs, 4 by default. Long names are cut with ... |
 | `loaner` | about 3 lines |
-| `manual` | grows with the text |
+| `manual` | grows with the text. Each line in `reviews` is a subject, 0 to 5 stars and a comment |
 | `rules` | 2 rules of 2 lines each, plus the scrawled one |
 | `stock` | 4 bins |
-| `timecard` | 3 columns |
-| `closer` | about 6 lines of note |
+| `timecard` | 3 columns. A third word group on a column is an optional handwritten note |
+| `closer` | about 6 lines of note. `food` is an optional last line |
 
 ## Starting over with a whole new look
 
