@@ -2,6 +2,7 @@ import argparse
 import base64
 import datetime
 import html
+import importlib.util
 import io
 import json
 import math
@@ -39,14 +40,37 @@ def check_colour(where, value, key):
         raise SystemExit(f"{where} is '{value}'. Colours look like #1B1C24.")
 
 
-def load_settings():
-    text = (HERE / "shop.toml").read_text(encoding="utf-8")
+def read_toml(path):
+    name = path.relative_to(HERE).as_posix()
+    text = path.read_text(encoding="utf-8")
     if "<<<<<<<" in text:
-        raise SystemExit("shop.toml has a clash: the same lines changed here and on GitHub. Find the <<<<<<< marks, keep the version you want, delete the marks, then run git stash drop.")
+        raise SystemExit(f"{name} has a clash: the same lines changed here and on GitHub. Find the <<<<<<< marks, keep the version you want, delete the marks, then run git stash drop.")
     try:
-        config = tomllib.loads(text)
+        return tomllib.loads(text)
     except tomllib.TOMLDecodeError as e:
-        raise SystemExit(f"shop.toml has a typo: {e}")
+        raise SystemExit(f"{name} has a typo: {e}")
+
+
+def layered(base, extra):
+    out = dict(base)
+    for key, value in extra.items():
+        out[key] = layered(out[key], value) if isinstance(value, dict) and isinstance(out.get(key), dict) else value
+    return out
+
+
+def look_folder(name):
+    looks = sorted(p.parent.name for p in (HERE / "looks").glob("*/look.toml"))
+    if name != "workshop" and name not in looks:
+        raise SystemExit(f"look '{name}' doesn't exist. Choose from: {', '.join(['workshop', *looks])}")
+    return HERE / "looks" / name
+
+
+def load_settings():
+    config = read_toml(HERE / "shop.toml")
+    look = config.get("look", "workshop")
+    folder = look_folder(look)
+    if look != "workshop":
+        config = layered(config, read_toml(folder / "look.toml"))
     for section in ("page", "shop", "github", "labels", "fonts", "theme", "colors", "cards"):
         if section not in config:
             raise SystemExit(f"shop.toml is missing the '{section}' section")
@@ -185,6 +209,8 @@ class Card:
         self.span = (0, width)
         self.alt = []
         self.baselines = []
+        self.shared_defs = DEFS
+        self.weight = 200_000
 
     def add(self, svg):
         self.parts.append(svg)
@@ -234,7 +260,7 @@ class Card:
         style.append("text{white-space:pre}.r{stroke:currentColor}.s{letter-spacing:.025em}")
         style.extend(self.css)
         style.append("@media (prefers-reduced-motion:reduce){*{animation:none!important}}")
-        defs = DEFS.replace("SHADOW", str(self.th["shadow"])) + "".join(self.defs)
+        defs = self.shared_defs.replace("SHADOW", str(self.th["shadow"])) + "".join(self.defs)
         body = "".join(self.parts)
         x0, x1 = self.span
         svg = (
@@ -1082,6 +1108,18 @@ STYLES = {
 }
 
 
+def load_look(name):
+    if name == "workshop":
+        return
+    folder = look_folder(name)
+    sys.modules.setdefault("build", sys.modules[__name__])
+    sys.path.insert(0, str(folder))
+    spec = importlib.util.spec_from_file_location(f"look_{name}", folder / "cards.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    STYLES.update(module.STYLES)
+
+
 def token():
     for name in ("GH_TOKEN", "GITHUB_TOKEN"):
         if os.environ.get(name):
@@ -1236,7 +1274,7 @@ def draw(card_id, settings, theme, d):
     try:
         return STYLES[style](theme, d, settings)
     except KeyError as e:
-        raise SystemExit(f"card {card_id} is missing the setting {e} in shop.toml")
+        raise SystemExit(f"card {card_id} is missing the setting {e}")
     except (ValueError, TypeError, IndexError, AttributeError):
         raise SystemExit(f"card {card_id}: a list in shop.toml has the wrong shape. Compare it with the same style's other cards.")
 
@@ -1274,8 +1312,8 @@ def build(d):
             (ASSETS / name).write_text(svg, encoding="utf-8")
             expected.add(name.casefold())
             total += len(svg)
-            if len(svg) > 200_000:
-                warnings.append(f"{card.id}: {len(svg)} bytes")
+            if len(svg) > card.weight:
+                warnings.append(f"{card.id}: {len(svg) // 1000} KB is too heavy. The limit is {card.weight // 1000} KB.")
             if theme["name"] == "dark":
                 alts[card_id] = html.escape(" ".join(" ".join(card.alt).split()), quote=True)
     for old in ASSETS.glob("*.svg"):
@@ -1435,6 +1473,9 @@ def numbers(offline):
         NUMBERS.write_text(json.dumps(d), encoding="utf-8")
     d["_avatar"] = avatar_uri()
     return d
+
+
+load_look(CONFIG.get("look", "workshop"))
 
 
 def main(argv=None):

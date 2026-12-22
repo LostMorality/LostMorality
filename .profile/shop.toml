@@ -1,3 +1,5 @@
+look = "antipops"
+
 page = [
   "hero",
   "keys-a + keys-b",

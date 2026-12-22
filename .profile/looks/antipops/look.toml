@@ -1,0 +1,199 @@
+page = [
+  "hero",
+  "keys-a + keys-b",
+  "label-main",
+  "cordmuffin",
+  "cindercord",
+  "spicetify",
+  "spicyeasy",
+  "rscripts",
+  "housecalls",
+  "about",
+  "stock",
+  "timecard",
+  "closer",
+]
+
+[shop]
+avatar = "looks/antipops/avatar.png"
+
+[fonts]
+typewriter = "Barlow-Medium.ttf"
+typewriter_bold = "Barlow-Bold.ttf"
+stencil = "BigShoulders-ExtraBold.ttf"
+
+[theme.dark]
+panel = "#0A060D"
+line = "#F6EFE6"
+text = "#F6EFE6"
+soft = "#B9AFB4"
+faint = "#3A3140"
+accent = "#FF3B45"
+
+[theme.light]
+panel = "#F6EFE6"
+line = "#0A060D"
+text = "#0A060D"
+soft = "#5A4F57"
+faint = "#D6CBC4"
+accent = "#C4101F"
+
+[colors]
+bone = "#F6EFE6"
+void = "#050307"
+black = "#000000"
+plate = "#4B4660"
+maw = "#1C0408"
+gum = "#7A1424"
+dusk = "#1E0810"
+rim = "#6E1020"
+shine = "#8A83A6"
+ash = "#A79DA4"
+crimson = "#ED2230"
+ember = "#5E0B1B"
+fire1 = "#4A0713"
+fire2 = "#93101F"
+fire3 = "#ED2230"
+fire4 = "#FF5A4F"
+fire5 = "#FFC9A8"
+
+[github]
+bio = "I make free add-ons for Discord and Spotify, Roblox scripts, and random projects. Built with a lot of AI. Questions? Message {discord} on Discord."
+
+[labels]
+goes_back = "Can I undo it?"
+get_it = "Click to get it"
+
+[cards.hero]
+sub = "Free Discord and Spotify add-ons."
+aka = "Plus Roblox scripts and random projects."
+script = [
+  { act = "glare", say = "Good Pops *isn't here.*" },
+  { act = "smirk", say = "I'm *the evil one.*" },
+  { act = "doubt", say = "I came to *erase it all,*" },
+  { act = "doubt", say = "but people *keep using it.*" },
+  { act = "roar", say = "So now it's *all mine!*" },
+  { act = "orb", say = "Go on. *Take something.*" },
+  { act = "dark", say = "It's *all free.*" },
+]
+
+[cards.keys-a]
+icon = "talk"
+small = "Message me on Discord"
+
+[cards.keys-b]
+icon = "crate"
+small = "See everything I made"
+
+[cards.label-main]
+words = "My projects"
+
+[cards.cordmuffin]
+fits = ["For Discord", "Latest: {release_cordmuffin}"]
+rows = [
+  ["What is it?", "Extra features for Discord."],
+  ["What you get", "Autocorrect, voice typing, a fix for washed-out HDR streams and more. Plus a store inside Discord for adding new plugins. It runs on Equicord, a free Discord mod, and there's an installer."],
+]
+warning = "Mods are against Discord's rules, so use it at your own risk. Some plugins have their own warning."
+
+[cards.cindercord]
+fits = ["For Windows", "Latest: {release_Cindercord}"]
+rows = [
+  ["What is it?", "Discord is making a new app, called Phoenix. Equicord mods don't work in it. This makes them work."],
+  ["What you get", "Your Equicord themes and plugins in the new Discord app. Each plugin tells you how well it works before you install it. Built on Sunbird, aka phoenix-unlocker."],
+]
+back = "Yes. Uninstall it like any app. Your normal Discord isn't touched."
+warning = "Mods are against Discord's rules, and the new app is still rough. Use a spare account, not your main one."
+
+[cards.spicetify]
+fits = ["For Spotify", "Latest: {release_spicetify-extensions}"]
+rows = [
+  ["What is it?", "Four add-ons for Spotify on your computer."],
+  ["What you get", "Wallpaper Studio turns your own picture, GIF or video into the theme. Discover Feed lets you swipe through new music. Volume Boost goes louder than 100%. Discord Status shows your song on Discord."],
+]
+back = "Yes. Remove it in the Spicetify Marketplace. The helper programs uninstall like any app."
+warning = "You need Spicetify first. SpicyEasy, right below, sets that up for you. Volume Boost and Discord Status are Windows only, and each needs a small helper program."
+
+[cards.spicyeasy]
+fits = ["For Windows", "Latest: {release_SpicyEasy}"]
+rows = [
+  ["What is it?", "The easy way to get Spicetify, a free tool that lets you customize Spotify."],
+  ["What you get", "One file with a menu. Press a number and it installs Spicetify, blocks the ads or fixes the usual problems. No typing commands. It keeps itself updated."],
+]
+warning = "Blocking ads is against Spotify's rules. It only stops ads. It doesn't give you Premium."
+
+[cards.rscripts]
+sub = "Scripts for Roblox games"
+lines = [
+  ["One script per game:", "bold"],
+  ["Ball VS Ball, Flashpoint,", "plain"],
+  ["SMASH Assist and Hunt.", "plain"],
+  ["This breaks Roblox's rules.", "bold"],
+  ["You could get banned.", "plain"],
+]
+scrawl = ["Something's", "in the drawer."]
+
+[cards.housecalls]
+title = "Fixes for others"
+sub = "I fixed these in other people's projects."
+scrawl = "They said yes to {merged} so far."
+stamp = "Accepted"
+
+[cards.housecalls.names]
+"5rahim/seanime#964" = "Added a volume boost to the built-in player"
+"Seanime-contributions/Seanime-Providers#39" = "Only looks up characters when you hover"
+"ForkPrince/TranslatePlus#1" = "Added Yandex Translate, free, no key needed"
+
+[cards.about]
+title = "About me"
+model = "Anti-{owner}, the evil twin of {owner}. On GitHub since November 2024."
+question = "Am I the nice one?"
+unit_text = "I mostly make things for Roblox, Discord and Spotify. The rest is random projects. If something is broken or missing, I build it, then share it."
+tools_title = "How I use AI"
+tools_intro = "I use it for pretty much everything:"
+tools = [
+  [["Writing code", true], ["Debugging", true], ["Research", true], ["Automating", true]],
+  [["Hiding that I use it", false]],
+]
+tools_notes = ["If something breaks,", "that's still on me."]
+reviews_title = "My honest reviews"
+reviews = [
+  ["Discord HDR streams", 1, "Looked washed out. I fixed it."],
+  ["Spotify's volume", 1, "Too quiet. I made it louder."],
+  ["Typing commands", 1, "Annoying. I made a menu."],
+  ["This rating system", 1, "Won't let me give zero."],
+]
+
+[cards.stock]
+title = "What I code in"
+note = "Only counts my own projects."
+bins = [
+  { name = "Rust", languages = ["Rust"], note = ["Mostly Sunbird's code."] },
+  { name = "Lua and Luau", languages = ["Lua", "Luau"], note = ["For Roblox scripts."] },
+  { name = "TypeScript", languages = ["TypeScript"], note = ["For Discord plugins."] },
+  { name = "JavaScript", languages = ["JavaScript"], note = ["For Spotify add-ons."] },
+]
+
+[cards.timecard]
+title = "My activity"
+columns = [
+  ["Contributions in the last year", "{contributions}"],
+  ["Projects", "{repos}"],
+  ["Stars", "{stars_total}"],
+]
+filled = "Last updated: {date}"
+machine = "Updates itself every day."
+legend = "Each mark is one day. Bigger means I did more that day."
+
+[cards.closer]
+link = "https://discord.com/users/{discord_id}"
+sign = "Need help?"
+button = "Message me"
+scrawl = ["Something broke?", "Got a question?"]
+note = "Message me on Discord. My name there is {discord}."
+note_bold = "Tell me what broke and what you tried."
+script = [
+  { act = "dark" },
+  { act = "orb" },
+  { act = "dark" },
+]
