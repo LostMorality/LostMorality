@@ -6,6 +6,8 @@ page = [
   "cindercord",
   "spicetify",
   "spicyeasy",
+  "ropals",
+  "emberpine",
   "rscripts",
   "housecalls",
   "about",
@@ -100,7 +102,7 @@ warning = "Mods are against Discord's rules, so use it at your own risk. Some pl
 fits = ["For Windows", "Latest: {release_Cindercord}"]
 rows = [
   ["What is it?", "Discord is making a new app, called Phoenix. Equicord mods don't work in it. This makes them work."],
-  ["What you get", "Your Equicord themes and plugins in the new Discord app. Each plugin tells you how well it works before you install it. Built on Sunbird, aka phoenix-unlocker."],
+  ["What you get", "More than 180 plugins, and your Equicord themes, in the new Discord app. You pick which plugins you want, and each one lists its limits before you install it. Built on Sunbird, aka phoenix-unlocker."],
 ]
 back = "Yes. Uninstall it like any app. Your normal Discord isn't touched."
 warning = "Mods are against Discord's rules, and the new app is still rough. Use a spare account, not your main one."
@@ -108,11 +110,11 @@ warning = "Mods are against Discord's rules, and the new app is still rough. Use
 [cards.spicetify]
 fits = ["For Spotify", "Latest: {release_spicetify-extensions}"]
 rows = [
-  ["What is it?", "Four add-ons for Spotify on your computer."],
-  ["What you get", "Wallpaper Studio turns your own picture, GIF or video into the theme. Discover Feed lets you swipe through new music. Volume Boost goes louder than 100%. Discord Status shows your song on Discord."],
+  ["What is it?", "Six add-ons and a theme for Spotify on your computer."],
+  ["What you get", "Your own picture, GIF or video as the theme. A feed to swipe through new music. Volume past 100%. Your song on your Discord profile. No ads. Song genres. And a backup of your whole account."],
 ]
 back = "Yes. Remove it in the Spicetify Marketplace. The helper programs uninstall like any app."
-warning = "You need Spicetify first. SpicyEasy, right below, sets that up for you. Volume Boost and Discord Status are Windows only, and each needs a small helper program."
+warning = "You need Spicetify first. SpicyEasy, right below, sets that up for you. Blocking ads is against Spotify's rules. Volume Boost and Discord Status only work on Windows, and each needs a small helper program."
 
 [cards.spicyeasy]
 fits = ["For Windows", "Latest: {release_SpicyEasy}"]
@@ -121,6 +123,28 @@ rows = [
   ["What you get", "One file with a menu. Press a number and it installs Spicetify, blocks the ads or fixes the usual problems. No typing commands. It keeps itself updated."],
 ]
 warning = "Blocking ads is against Spotify's rules. It only stops ads. It doesn't give you Premium."
+
+[cards.ropals]
+sketch = "bell"
+sketch_note = "Guess who left."
+fits = ["For your browser", "Free, no account"]
+rows = [
+  ["What is it?", "Friend alerts for Roblox, in your browser."],
+  ["What you get", "An alert in seconds when someone sends you a friend request, says yes, or removes you. Accept or decline right from the alert. Star a friend to know when they start playing. Everything stays in your browser."],
+]
+back = "Yes. Remove it like any other browser extension."
+warning = "It isn't in the browser stores yet, so you add it by hand. The page shows how. Works in Chrome, Edge, Brave and Opera. Firefox has to wait for its store."
+
+[cards.emberpine]
+sketch = "pine"
+sketch_note = "Slightly on fire."
+fits = ["For Roblox scripts", "PC and phone"]
+rows = [
+  ["What is it?", "Ready-made menus for people who write Roblox scripts."],
+  ["What you get", "You write the script, it handles the menu. One line to load. It saves settings, has eight themes, and stops a script properly when you turn it off. Comes with a demo to copy and paste."],
+]
+back = "Yes. Take the line out of your script and it's gone."
+warning = "Scripts break Roblox's rules. You could get banned."
 
 [cards.rscripts]
 sub = "Scripts for Roblox games"
@@ -171,7 +195,7 @@ bins = [
   { name = "Rust", languages = ["Rust"], note = ["Mostly Sunbird's code."] },
   { name = "Lua and Luau", languages = ["Lua", "Luau"], note = ["For Roblox scripts."] },
   { name = "TypeScript", languages = ["TypeScript"], note = ["For Discord plugins."] },
-  { name = "JavaScript", languages = ["JavaScript"], note = ["For Spotify add-ons."] },
+  { name = "JavaScript", languages = ["JavaScript"], note = ["For Spotify and browsers."] },
 ]
 
 [cards.timecard]

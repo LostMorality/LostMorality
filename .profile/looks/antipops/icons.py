@@ -140,6 +140,66 @@ def chili(tag, x, y):
     return body + f'<g transform="translate({x + 88} {y + 91}) rotate(66) scale(.5)">{fire}</g>', a + b
 
 
+def bell(tag, x, y):
+    def draw(key):
+        (turn, mood, waves), seed = key
+        pen = Pen(seed + 5, 0.4)
+
+        def put(points):
+            return at(points, 75, 20, 1, turn)
+
+        pen.shape(put([(-9, -4), (0, -13), (9, -4), (0, 5)]))
+        clap = put([(-turn * 0.45, 104)])[0]
+        pen.dot(*clap, 10, RED)
+        pen.shape(put([(-46, 92, 1), (-33, 74), (-31, 40), (-20, 12), (0, 3), (20, 12), (31, 40), (33, 74), (46, 92, 1)]))
+        pen.line(put([(-37, 79), (0, 82), (37, 79)]), 2.6)
+        (lx, ly), (rx, ry) = put([(-12, 46), (12, 46)])
+        if mood == "blink":
+            for ex, ey in ((lx, ly), (rx, ry)):
+                pen.line([(ex - 8, ey - 2), (ex, ey + 2), (ex + 8, ey - 2)], 3)
+        else:
+            figure.eyes_svg(pen, {"eyes": [(lx, ly, 9, 9), (rx, ry, 9, 9)], "lid": 0.42 if mood == "mad" else 0.2})
+        for i in range(waves):
+            r = 72 + i * 13
+            for side in (-1, 1):
+                pen.line([(75 + side * r * math.cos(a), 66 + r * math.sin(a)) for a in (-0.75, -0.35, 0.05)], 4, RED)
+        return pen.done()
+
+    ring = [((t, "mad", w), 1) for t, w in ((-20, 1), (18, 0), (-20, 1), (18, 0), (-19, 1), (17, 0), (-16, 1), (14, 0), (-11, 1), (8, 0), (-5, 0), (3, 0))]
+    keys = spread(((0, "calm", 0), 16), ((0, "blink", 0), 1), ((0, "calm", 0), 8), ((6, "mad", 0), 1), *ring, ((0, "mad", 0), 6), ((0, "blink", 0), 1), ((0, "calm", 0), 4))
+    return looped(tag, boiled(keys), draw, x, y)
+
+
+def pine(tag, x, y):
+    def draw(key):
+        (mood, squash), seed = key
+        pen = Pen(seed + 5, 0.4)
+
+        def put(points):
+            return at(points, 75, 138, 1, squash)
+
+        pen.shape(put([(-9, -26, 1), (9, -26, 1), (11, 0, 1), (-11, 0, 1)]))
+        pen.shape(put([(0, -88, 1), (24, -50), (54, -22, 1), (36, -25), (20, -17, 1), (0, -24), (-20, -17, 1), (-36, -25), (-54, -22, 1), (-24, -50)]))
+        pen.shape(put([(0, -112, 1), (19, -80), (42, -56, 1), (27, -58), (14, -49, 1), (0, -56), (-14, -49, 1), (-27, -58), (-42, -56, 1), (-19, -80)]))
+        pen.shape(put([(0, -136, 1), (12, -108), (30, -86, 1), (17, -88), (0, -81, 1), (-17, -88), (-30, -86, 1), (-12, -108)]))
+        (lx, ly), (rx, ry) = put([(-12, -68), (12, -68)])
+        if mood == "blink":
+            for ex, ey in ((lx, ly), (rx, ry)):
+                pen.line([(ex - 7, ey - 2), (ex, ey + 2), (ex + 7, ey - 2)], 3)
+        else:
+            figure.eyes_svg(pen, {"eyes": [(lx, ly, 8, 8), (rx, ry, 8, 8)], "lid": 0.42 if mood == "mad" else 0.2})
+        figure.mouth(pen, "grin" if mood == "mad" else "shut", *put([(0, -37)])[0], 0.4 if mood == "mad" else 0.3)
+        return pen.done()
+
+    keys = spread((("calm", 0), 16), (("blink", 0), 1), (("calm", 0), 8), (("mad", -3), 1), (("mad", 3), 1), (("mad", -2), 1), (("mad", 0), 15), (("blink", 0), 1), (("calm", 0), 4))
+    body, a = looped(tag, boiled(keys), draw, x, y)
+    n = len(keys)
+    start = keys.index(("mad", -3)) * 3
+    size = [0] * start + [0.3, 0.6, 0.9, 1.15, 1.05] + [1] * 43 + [0.8, 0.6, 0.4, 0.2]
+    fire, b = fires(tag + "f", [(1, k) for k in size + [0] * (n * 3 - len(size))], n / 8)
+    return f'<g transform="translate({x + 75} {y + 106}) scale(1.12)">{fire}</g>' + body, a + b
+
+
 def talk(tag, x, y):
     def draw(key):
         (mood, dots), seed = key
@@ -205,4 +265,4 @@ def pick(name, card):
     return SKETCHES[name]
 
 
-SKETCHES = {"muffin": muffin, "ember": ember, "shaker": shaker, "chili": chili, "talk": talk, "crate": crate}
+SKETCHES = {"muffin": muffin, "ember": ember, "shaker": shaker, "chili": chili, "bell": bell, "pine": pine, "talk": talk, "crate": crate}

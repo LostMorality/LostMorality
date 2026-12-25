@@ -92,7 +92,7 @@ sketch_note = "Two words."
 
 **Change colours.** `[theme.dark]` and `[theme.light]` hold the card, line and text colours. `[colors]` holds the drawing: `crimson` is the main red, `fire1` to `fire5` go from the dark edge of the flames to the bright middle. `dusk` and `rim` are the shading on his edge.
 
-**Pick a project's drawing.** In the project's `[cards.name]` section, set `sketch` to `muffin`, `ember`, `shaker` or `chili`, and `sketch_note` to a couple of words. The two top buttons use `icon`: `talk` or `crate`. The drawings are in `icons.py`.
+**Pick a project's drawing.** In the project's `[cards.name]` section, set `sketch` to `muffin`, `ember`, `shaker`, `chili`, `bell` or `pine`, and `sketch_note` to a couple of words. The two top buttons use `icon`: `talk` or `crate`. The drawings are in `icons.py`.
 
 **Remake the profile picture.** `python .profile/looks/antipops/make_avatar.py` saves `avatar.png` next to it. It is its own drawing, so it doesn't change when the top card does. `VIEW` near the top is the crop, and `FLAMES` is the fire: seed, colour, how many, how long, how wide, how much they curl. GitHub's own round photo is separate: upload the file at github.com/settings/profile.
 

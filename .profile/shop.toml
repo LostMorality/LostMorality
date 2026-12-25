@@ -8,6 +8,8 @@ page = [
   "cindercord",
   "spicetify",
   "spicyeasy",
+  "ropals",
+  "emberpine",
   "rscripts",
   "housecalls",
   "about",
@@ -193,7 +195,7 @@ fits = ["Fits Windows", "{release_Cindercord}"]
 under_fits = "One button installer. Updates itself."
 rows = [
   ["Came in with", "Discord built a new native app, Phoenix. Equicord's plugins and themes don't run in it."],
-  ["What I did", "Built the bridge, on top of Sunbird, aka phoenix-unlocker. It brings your Equicord themes over and builds Equicord's plugins on your PC. Each plugin says how well it works before you install it."],
+  ["What I did", "Built the bridge, on top of Sunbird, aka phoenix-unlocker. More than 180 plugins to pick from, and your Equicord themes come along. Each one lists its limits before you install it."],
 ]
 back = "Yes. Uninstall it like any app. Your normal Discord isn't touched."
 warning = "Client mods break Discord's terms, and Phoenix is new, so expect rough edges. Use an alt account."
@@ -211,10 +213,10 @@ fits = ["Fits Spotify", "JavaScript", "{release_spicetify-extensions}"]
 under_fits = "Goes to 200%. Mind your ears."
 rows = [
   ["Came in with", "Spotify on the computer is plain, too quiet, and missing things the phone has."],
-  ["What I did", "Wallpaper Studio makes your own picture, GIF or video the theme. Discover Feed lets you swipe through short previews for new music. Volume Boost goes past 100% without crackling. Discord Status shows your song."],
+  ["What I did", "Six add-ons and a theme. Your own picture, GIF or video as the background, a feed for new music, volume past 100%, your song on Discord, no ads, song genres and a full account backup."],
 ]
 back = "Yes. Remove it in the Marketplace. Helpers uninstall like any app."
-warning = "Needs Spicetify. Volume Boost and Discord Status are Windows only, and each needs a small helper program."
+warning = "Needs Spicetify. Blocking ads is against Spotify's terms. Volume Boost and Discord Status are Windows only, and each needs a small helper program."
 sticker_width = 730
 sticker_tilt = 0.6
 
@@ -235,6 +237,36 @@ back = "Yes. Press 4 and Spotify goes back to normal."
 warning = "Blocking ads is against Spotify's terms. It only stops ads. It doesn't get you Premium."
 sticker_width = 730
 sticker_tilt = -0.8
+
+[cards.ropals]
+style = "work_order"
+repo = "RoPals"
+name_size = 56
+fits = ["Fits your browser", "JavaScript"]
+under_fits = "Tells you who left."
+rows = [
+  ["Came in with", "Somebody drops you on Roblox and nobody says a word."],
+  ["What I did", "Built a browser extension that tells you in seconds. Friend requests, new friends, lost friends, and when a favorite starts playing."],
+]
+back = "Yes. Remove it like any other browser extension."
+warning = "Not in the browser stores yet, so you add it by hand. The README shows how."
+sticker_width = 730
+sticker_tilt = 0.7
+
+[cards.emberpine]
+style = "work_order"
+repo = "Emberpine"
+name_size = 56
+fits = ["Fits Roblox scripts", "Lua"]
+under_fits = "One line to load."
+rows = [
+  ["Came in with", "Every Roblox script needs a menu. Nobody likes making one."],
+  ["What I did", "Made one you can reuse. You write the script, it does the menu, the saving and the themes. Works on PC and phone."],
+]
+back = "Yes. Take the line out and it's gone."
+warning = "Scripts break Roblox's rules. Your account, your risk."
+sticker_width = 730
+sticker_tilt = -0.7
 
 [cards.vortex]
 style = "work_order"
